@@ -150,6 +150,7 @@ export function SchoolApp() {
   const [studentId, setStudentId] = useState('');
   const [loginEmail, setLoginEmail] = useState('');
   const [loginCpf, setLoginCpf] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
   const [mobile, setMobile] = useState(false);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('Todos');
@@ -566,6 +567,7 @@ export function SchoolApp() {
       onStudent={() => {
         setLoginEmail('');
         setLoginCpf('');
+        setLoginPassword('');
         setRole('login');
       }}
       onTeacher={(target) => { setRole('admin'); setPage(target); }}
@@ -600,6 +602,7 @@ export function SchoolApp() {
         <form onSubmit={submitStudentLogin}>
           <label>E-mail cadastrado<input type="email" autoComplete="email" required value={loginEmail} onChange={event => setLoginEmail(event.target.value)} placeholder="seuemail@exemplo.com"/></label>
           <label>CPF cadastrado<input inputMode="numeric" autoComplete="off" required value={loginCpf} onChange={event => setLoginCpf(event.target.value)} placeholder="000.000.000-00"/></label>
+          <label>Senha<input type="password" autoComplete="current-password" required value={loginPassword} onChange={event => setLoginPassword(event.target.value)} placeholder="Digite qualquer senha"/></label>
           <button type="submit" className="sf-login-submit">Acessar minha área <ArrowRight size={18}/></button>
         </form>
         <div className="sf-login-note"><ShieldCheck size={17}/><span>Este acesso consulta apenas os dados salvos neste navegador. A autenticação segura e o acesso individual pela internet serão habilitados quando o backend for conectado.</span></div>
