@@ -6,8 +6,6 @@ import { isValidEmail, isValidHttpUrl } from '@/lib/school-validation';
 import type { SchoolData, SchoolSettings } from '@/lib/school-repository';
 
 const tabs = [
-  ['school', 'Dados e acessos'],
-  ['contract', 'Contrato'],
   ['backup', 'Backup'],
 ] as const;
 
@@ -22,7 +20,7 @@ type Props = {
 };
 
 export function SchoolSettingsPage({ data, lastBackupAt, onSave, onBackup, onExportCsv, onRestore, notify }: Props) {
-  const [tab, setTab] = useState<(typeof tabs)[number][0]>('school');
+  const [tab, setTab] = useState<(typeof tabs)[number][0]>('backup');
   const [school, setSchool] = useState(data.school);
   const [template, setTemplate] = useState(data.contractTemplate);
   const [restoreBusy, setRestoreBusy] = useState(false);
