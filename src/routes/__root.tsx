@@ -81,9 +81,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Curso de Inglês | Um mundo de possibilidades" },
-      { name: "description", content: "Curso completo de inglês: uma jornada do básico ao avançado, com foco na comunicação para a vida real." },
-      { name: "author", content: "Lovable" },
+      { title: "Twelve Steps English | Gestão escolar" },
+      { name: "description", content: "Sistema demonstrativo de matrículas, contratos e gestão de escola de inglês EAD." },
+      { name: "author", content: "Twelve Steps English" },
       { property: "og:title", content: "Curso de Inglês | Um mundo de possibilidades" },
       { property: "og:description", content: "Destrave seu inglês, explore sua jornada e descubra seu nível com um quiz indicativo." },
       { property: "og:type", content: "website" },
