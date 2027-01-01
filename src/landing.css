@@ -437,3 +437,16 @@
  .mc-footer>.mc-container{flex-direction:column;align-items:flex-start;gap:18px}
 }
 @media(prefers-reduced-motion:reduce){.mc-page *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Improve contrast in the enrollment introduction */
+.mc-enrollment-copy h2{color:#102b52!important}
+.mc-enrollment-copy h2 em{color:#c52d45!important}
+.mc-enrollment-copy>p{color:#42536d!important;font-size:15px;line-height:1.85;font-weight:500}
+.mc-enrollment-copy ol li b{color:#142744;font-size:13px}
+.mc-enrollment-copy ol li small{color:#53647c;font-size:11px}
+.mc-enrollment-copy ol li>span{background:#edf2f8;border-color:#d8e1ed;color:#173d70}
+.mc-local-note{background:#f1f4f8;border:1px solid #e0e7f0}
+.mc-local-note b{color:#17365f}
+.mc-local-note p{color:#53647c}
+@media(max-width:700px){.mc-enrollment-copy h2{font-size:clamp(39px,10vw,46px);line-height:1.08}.mc-enrollment-copy>p{font-size:14px}}
