@@ -34,3 +34,38 @@
 .sf-app .sf-sidebar{z-index:30}
 .sf-app .sf-toast{z-index:80;max-width:min(440px,calc(100vw - 30px))}
 @media(max-width:650px){.sf-enroll-demo-fill{align-items:flex-start;flex-direction:column}.sf-enroll-demo-fill button{width:100%}.sf-enroll-shell .sf-modal-actions{flex-wrap:wrap}.sf-enroll-shell .sf-modal-actions .sf-btn{flex:1}.sf-app .sf-table{min-width:660px}.sf-app .sf-modal-backdrop{padding:10px}.sf-app .sf-modal{padding:21px 16px}.sf-app .sf-editor-modal .sf-form-grid{grid-template-columns:1fr;max-height:55vh}}
+
+/* Final premium polish: stronger hierarchy, clearer tables and more comfortable controls */
+.sf-gateway-content{max-width:960px}
+.sf-gateway h1{font-size:clamp(39px,5vw,60px);line-height:1.12}
+.sf-access-cards>button{min-height:205px;padding:27px}
+.sf-access-cards strong{font-size:19px;color:#1b2d49}
+.sf-demo-logins{max-width:760px;margin:0 auto}
+.sf-sidebar{width:264px;padding:25px 16px}
+.sf-main{margin-left:264px;width:calc(100% - 264px)}
+.sf-sidebar nav button{font-size:13px;padding:12px 13px}
+.sf-sidebar-brand b{font-size:14px}
+.sf-topbar{padding:0 38px}
+.sf-topbar h1{font-size:21px}
+.sf-content{padding:32px 38px 40px}
+.sf-welcome h2{font-size:29px}
+.sf-metric{padding:19px}
+.sf-metric small{font-size:11px}
+.sf-metric>strong{font-size:25px}
+.sf-panel{border-radius:13px;padding:23px}
+.sf-panel h3{font-size:16px}
+.sf-table th{font-size:10px;padding:14px 16px}
+.sf-table td{font-size:11px;padding:14px 16px}
+.sf-table td b{font-size:12px}
+.sf-table td small{font-size:10px}
+.status{font-size:10px;padding:6px 9px}
+.sf-btn{font-size:12px;min-height:39px}
+.sf-page-tools select{font-size:12px;min-height:39px}
+.sf-search{height:40px}
+.sf-search input{font-size:12px}
+.sf-student-hero{border-radius:15px}
+.sf-student-hero p,.sf-welcome p{font-size:13px}
+.sf-detail-grid small{font-size:10px}
+.sf-detail-grid b{font-size:13px}
+@media(max-width:1150px){.sf-sidebar{width:232px}.sf-main{margin-left:232px;width:calc(100% - 232px)}.sf-content{padding:25px 22px}}
+@media(max-width:760px){.sf-sidebar{width:275px}.sf-main{margin-left:0;width:100%}.sf-topbar{padding:0 14px}.sf-content{padding:19px 13px 25px}.sf-welcome h2{font-size:22px}.sf-metric{padding:13px}.sf-metric>strong{font-size:20px}.sf-panel{padding:16px}.sf-gateway-content{margin:35px auto}.sf-gateway h1{font-size:37px;letter-spacing:-1.8px}.sf-access-cards{grid-template-columns:1fr;gap:12px;margin:24px 0}.sf-access-cards>button{min-height:0;padding:20px}.sf-access-icon{margin-bottom:12px}}
