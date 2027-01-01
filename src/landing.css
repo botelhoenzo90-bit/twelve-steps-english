@@ -263,9 +263,104 @@
 @media(prefers-reduced-motion:reduce){.mc-page *{scroll-behavior:auto!important;transition:none!important}}
 
 
-/* On mobile, bring the school photo above the hero copy and actions. */
-@media (max-width: 700px) {
-  .mc-hero { display: flex; flex-direction: column; align-items: stretch; gap: 28px; }
-  .mc-hero-visual { order: -1; width: min(100%, 430px); margin: 0 auto; }
-  .mc-hero-copy { order: 1; }
+
+/* More Chances — refined, modern visual system */
+.mc-page { background: #fff; }
+.mc-announcement { background: linear-gradient(105deg,#0b1d43,#183b70); padding: 12px 20px; letter-spacing: .15px; }
+.mc-announcement a { color: #f4d27e; }
+.mc-header { box-shadow: 0 8px 28px rgba(13,35,70,.045); }
+.mc-header-inner { min-height: 86px; }
+.mc-brand { gap: 14px; }
+.mc-monogram { font-size: 39px; }
+.mc-brand strong { font-size: 24px; }
+.mc-header nav a { position: relative; padding: 10px 0; transition: color .2s; }
+.mc-header nav a:hover { color: var(--mc-red); }
+.mc-access button { border-radius: 9px; padding: 12px 16px; transition: transform .2s, box-shadow .2s, background .2s; }
+.mc-access button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(13,35,70,.10); }
+.mc-access .mc-teacher { background: #173b70; }
+.mc-hero { padding-top: 88px; padding-bottom: 105px; gap: 72px; }
+.mc-hero-copy { position: relative; z-index: 2; }
+.mc-hero h1 { font-size: clamp(52px,5.7vw,78px); line-height: 1.02; letter-spacing: -4px; }
+.mc-hero h1 em { color: var(--mc-red); }
+.mc-hero-copy>p { font-size: 16px; line-height: 1.85; max-width: 470px; }
+.mc-button { border-radius: 9px; padding: 17px 23px; box-shadow: 0 10px 22px rgba(184,35,55,.15); }
+.mc-button:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(184,35,55,.22); }
+.mc-text-link { font-size: 13px; }
+.mc-trust { gap: 23px; font-size: 11px; }
+.mc-hero-visual { transform: translateY(34px); padding: 20px 18px 32px 0; }
+.mc-photo-frame { height: 520px; border-radius: 170px 170px 18px 18px; transform: rotate(1deg); box-shadow: 0 28px 65px rgba(14,39,78,.17); }
+.mc-photo-frame:after { inset: 68% 0 0; }
+.mc-photo-sticker { box-shadow: 0 12px 28px rgba(15,35,65,.12); }
+.mc-photo-note { border-radius: 13px; padding: 18px 22px; box-shadow: 0 18px 45px rgba(14,39,78,.14); }
+.mc-facts { background: linear-gradient(110deg,#f2f5fa,#f8f9fc); }
+.mc-facts>.mc-container { padding-block: 34px; }
+.mc-facts strong { font-size: 30px; color: var(--mc-navy); }
+.mc-section { padding-block: 104px; }
+.mc-section-heading { gap: 85px; margin-bottom: 46px; }
+.mc-section-heading h2 { font-size: clamp(36px,4vw,52px); }
+.mc-course-grid { gap: 22px; }
+.mc-course-grid article { border-radius: 16px; padding: 31px; box-shadow: 0 12px 34px rgba(18,42,79,.045); transition: transform .25s, box-shadow .25s, border-color .25s; }
+.mc-course-grid article:hover { transform: translateY(-6px); border-color: #c8d4e7; box-shadow: 0 20px 45px rgba(18,42,79,.10); }
+.mc-course-top>span { font-size: 13px; }
+.mc-course-grid h3 { font-size: 29px; }
+.mc-course-grid p { font-size: 13px; line-height: 1.8; }
+.mc-course-footer { font-size: 11px; }
+.mc-method { background: radial-gradient(circle at 90% 0%,#244b80 0,transparent 34%),linear-gradient(130deg,#0b1d43,#132e59); padding-block: 96px; }
+.mc-pillars { gap: 15px; }
+.mc-pillars article { border-radius: 13px; padding: 28px 19px; background: rgba(255,255,255,.065); transition: transform .2s, background .2s; }
+.mc-pillars article:hover { transform: translateY(-5px); background: rgba(255,255,255,.11); }
+.mc-pillars h3 { font-size: 20px; }
+.mc-pillars p { font-size: 11px; line-height: 1.65; }
+.mc-oxford { padding-top: 32px; margin-top: 38px; }
+.mc-school { gap: 95px; }
+.mc-school-photos>img:first-child { border-radius: 18px; box-shadow: 0 18px 45px rgba(16,40,78,.12); }
+.mc-school-photos>img:nth-child(2) { border-radius: 16px; }
+.mc-school-photos>span { border-radius: 10px; box-shadow: 0 12px 28px rgba(16,40,78,.13); }
+.mc-school p { font-size: 14px; line-height: 1.85; }
+.mc-cities { font-size: 11px; font-weight: 700; }
+.mc-testimonials { padding: 92px 0; background: linear-gradient(135deg,#f1f4f9,#f8f9fc); }
+.mc-testimonials h2 { font-size: clamp(36px,4vw,49px); margin-top: 10px; }
+.mc-quotes { gap: 22px; margin-top: 38px; }
+.mc-quotes figure { border-radius: 16px; padding: 32px; box-shadow: 0 14px 38px rgba(16,40,78,.055); }
+.mc-quotes blockquote { font-size: 14px; line-height: 1.85; }
+.mc-quotes figcaption { font-size: 12px; }
+.mc-enrollment { gap: 70px; }
+.mc-enrollment-copy h2 { font-size: clamp(39px,4.2vw,54px); }
+.mc-form-card { border-radius: 18px; padding: 36px; box-shadow: 0 22px 60px rgba(16,40,78,.09); }
+.mc-form-heading { margin-bottom: 25px; }
+.mc-form-heading h3 { font-size: 26px; }
+.mc-form-card .sf-field input,.mc-form-card .sf-field select,.mc-form-card .sf-field textarea { border-radius: 9px; min-height: 48px; }
+.mc-form-card .sf-btn { border-radius: 9px; min-height: 50px; }
+.mc-faq { padding-top: 40px; padding-bottom: 100px; }
+.mc-faq>h2 { font-size: 36px; margin-bottom: 35px; }
+.mc-faq details { padding: 23px 4px; }
+.mc-faq summary { font-size: 14px; }
+.mc-faq details p { font-size: 13px; line-height: 1.8; }
+.mc-footer { padding: 43px 0; background: linear-gradient(110deg,#091a3b,#15345f); }
+@media(max-width:1050px) {
+ .mc-hero { gap: 42px; }
+ .mc-hero h1 { font-size: 59px; }
+ .mc-hero-visual { transform: translateY(24px); }
+ .mc-photo-frame { height: 460px; }
+ .mc-section { padding-block: 78px; }
+}
+@media(max-width:700px) {
+ .mc-header-inner { min-height: 105px; }
+ .mc-hero { display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding-top: 38px; padding-bottom: 58px; }
+ .mc-hero-copy { order: 1; }
+ .mc-hero-visual { order: 2; width: calc(100% - 20px); margin: 0 auto; transform: translateY(18px); padding: 8px 12px 28px 0; }
+ .mc-hero h1 { font-size: clamp(47px,11vw,61px); line-height: 1.04; letter-spacing: -2.8px; }
+ .mc-hero-copy>p { font-size: 14px; line-height: 1.8; }
+ .mc-hero-actions { align-items: flex-start; }
+ .mc-photo-frame { height: 390px; border-radius: 125px 125px 15px 15px; }
+ .mc-facts>.mc-container { gap: 23px 12px; }
+ .mc-section { padding-block: 65px; }
+ .mc-section-heading { gap: 17px; }
+ .mc-course-grid article { padding: 25px; }
+ .mc-method { padding-block: 65px; }
+ .mc-pillars article { border-radius: 12px; }
+ .mc-testimonials { padding-block: 62px; }
+ .mc-quotes figure { padding: 25px; }
+ .mc-form-card { padding: 23px 18px; }
+ .mc-faq { padding-bottom: 65px; }
 }
