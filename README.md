@@ -36,3 +36,14 @@ bun run build
 bun run lint
 ```
 
+
+
+## Ajustes de usabilidade
+
+- O botão de nova matrícula no painel administrativo abre o fluxo completo de inscrição.
+- O formulário oferece preenchimento de exemplo, valida e-mail e WhatsApp e mantém o CPF demonstrativo somente leitura.
+- Botões internos têm tipo explícito para não submeter formulários acidentalmente.
+- Os eventos de cancelamento e reembolso atualizam também a situação da matrícula.
+- Os formulários receberam estados de foco e dimensões maiores para facilitar digitação em desktop e celular.
+
+A validação automatizada de build e lint é executada pelo workflow `Validate school management prototype` em cada novo push na branch principal.
