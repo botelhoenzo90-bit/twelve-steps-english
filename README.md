@@ -46,4 +46,4 @@ bun run lint
 - Os eventos de cancelamento e reembolso atualizam também a situação da matrícula.
 - Os formulários receberam estados de foco e dimensões maiores para facilitar digitação em desktop e celular.
 
-A validação automatizada de build e lint é executada pelo workflow `Validate school management prototype` em cada novo push na branch principal.
+A validação automatizada de build de produção e testes unitários é executada pelo workflow `Validate school management prototype` em cada novo push na branch principal.
