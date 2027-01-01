@@ -21,7 +21,7 @@ export function SchoolApp(){
  const turma=data.classes.find(c=>c.id===activeStudent?.classId);
  const updateStudent=(id:string,patch:Partial<Student>)=>setData(d=>({...d,students:d.students.map(s=>s.id===id?{...s,...patch}:s)}));
  const log=(text:string)=>setData(d=>({...d,activities:[{id:makeId('ACT'),text,date:new Date().toISOString()},...d.activities].slice(0,80)}));
- const notify=(s:string)=>{setNotice(s);setTimeout(()=>setNotice(''),3000)};const openWhatsApp=()=>{const phone=String(data.school.phone||'').replace(/\\D/g,'');if(phone.length<10){notify('Configure um número de WhatsApp válido nas configurações da escola.');return}window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(data.school.whatsappMessage),'_blank','noopener,noreferrer')};
+ const notify=(s:string)=>{setNotice(s);setTimeout(()=>setNotice(''),3000)};const openWhatsApp=()=>{const phone=String(data.school.phone||'').replace(/\D/g,'');if(phone.length<10){notify('Configure um número de WhatsApp válido nas configurações da escola.');return}window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(data.school.whatsappMessage),'_blank','noopener,noreferrer')};
  const addRecord=(key:string,record:any)=>{setData(d=>({...d,[key]:[...d[key as keyof SchoolData] as any[],record]}));log('Novo registro adicionado: '+(record.name||record.title||record.id));setModal(null)};
  const saveRecord=(key:string,record:any)=>{setData(d=>({...d,[key]:(d[key as keyof SchoolData] as any[]).map(x=>x.id===record.id?record:x)}));log('Registro atualizado: '+(record.name||record.title||record.id));setModal(null)};
  const openEditor=(key:string,record:any=null,fields:string[]=[])=>setModal({key,record:record||Object.fromEntries(fields.map(f=>[f,''])),fields,edit:!!record});
