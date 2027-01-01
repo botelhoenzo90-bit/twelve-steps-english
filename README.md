@@ -1,31 +1,23 @@
-# Twelve Steps English — Gestão Escolar
+# Gestão escolar de inglês — etapa local
 
-Protótipo navegável de um sistema de matrículas e gestão para uma escola de inglês EAD.
+Sistema frontend para organizar inscrições, alunos, matrículas, contratos, mensalidades, cursos, planos, turmas e professores. A apresentação pública da More Chances continua em `SchoolLanding`, com estilos próprios em `src/landing.css`.
 
-## Ambiente demonstrativo
+## O que funciona nesta etapa
 
-- Acesso rápido como administrador ou aluno fictício.
-- Jornada de matrícula em etapas, escolha de plano e checkout simulado.
-- Área administrativa com alunos, matrículas, contratos, financeiro, cursos, planos, turmas, professores, aulas, comunicados, integrações e configurações.
-- Área do aluno com matrícula, contrato, mensalidades, turma, aulas e suporte.
-- Geração de contrato demonstrativo em PDF no navegador.
-- Simulador de eventos Kiwify e liberação manual simulada do convite ao Classroom.
-- Exportação CSV, filtros de alunos, matrículas e financeiro, e persistência local para testes.
-- Opção para restaurar os dados fictícios originais.
+- Painel administrativo enxuto, com indicadores, cadastros, busca, filtros e paginação.
+- Painel do aluno com contrato, mensalidades, turma, Classroom, Meet e suporte por WhatsApp.
+- Inscrição com consentimento de privacidade, validação de e-mail, WhatsApp e CPF.
+- Contrato em PDF gerado no navegador.
+- Backup JSON completo, CSVs com UTF-8 BOM e separador `;`, e restauração com validação e confirmação explícita.
+- Dados locais isolados em `src/lib/school-repository.ts`, para substituição futura por um repositório Cloud.
 
-## Segurança e limites
+## Limites desta etapa
 
-Esta versão não conecta Supabase, Kiwify, Google Classroom, Google Meet ou Gov.br por API. Os eventos de pagamento e o envio do contrato são simulados; nenhuma cobrança ou mensagem é enviada. Os links oficiais de Gov.br e do validador ITI são apenas atalhos externos.
+Esta versão é somente frontend/local. Não há Lovable Cloud, autenticação real, autorização por papel, RLS ou envio da inscrição para a escola. Os dados ficam no navegador e não devem ser tratados como armazenamento seguro de produção. Não há cobrança automática: o financeiro usa lançamentos manuais e links externos opcionais.
 
-Use somente dados fictícios. O CPF de demonstração é bloqueado no formulário para evitar inserir dados reais. O LocalStorage é usado exclusivamente para estado fictício do protótipo e não é uma solução de armazenamento ou autenticação para produção.
+As aulas e atividades permanecem no Google Classroom e no Google Meet; o sistema guarda apenas seus links. Não há hospedagem de vídeos, arquivos de aula, polling ou integrações automáticas.
 
-A geração do contrato usa um modelo fictício, que precisa ser substituído e validado juridicamente pela escola. O recebimento de um PDF não comprova a validade da assinatura.
-
-## Arquitetura
-
-Os dados de demonstração e as operações de persistência estão centralizados em `src/lib/school-demo.ts`. A camada pode ser substituída futuramente por repositórios conectados ao Supabase, sem acoplar as telas diretamente ao banco.
-
-A versão de produção ainda exigirá autenticação real, autorização por escola e perfil, validação no servidor, RLS, armazenamento privado, integração autenticada de webhooks e políticas de privacidade.
+Antes do uso real, a escola precisa configurar sua identidade, contatos, cores, cursos, planos, turmas e modelo de contrato, além de revisar juridicamente o contrato e as regras de privacidade.
 
 ## Desenvolvimento
 
@@ -34,16 +26,7 @@ bun install
 bun run dev
 bun run build
 bun run lint
+bun run test
 ```
 
-
-
-## Ajustes de usabilidade
-
-- O botão de nova matrícula no painel administrativo abre o fluxo completo de inscrição.
-- O formulário oferece preenchimento de exemplo, valida e-mail e WhatsApp e mantém o CPF demonstrativo somente leitura.
-- Botões internos têm tipo explícito para não submeter formulários acidentalmente.
-- Os eventos de cancelamento e reembolso atualizam também a situação da matrícula.
-- Os formulários receberam estados de foco e dimensões maiores para facilitar digitação em desktop e celular.
-
-A validação automatizada de build de produção e testes unitários é executada pelo workflow `Validate school management prototype` em cada novo push na branch principal.
+A próxima etapa de backend deve ativar o Lovable Cloud no editor, criar autenticação e perfis, migrar o repositório local para Postgres, aplicar RLS e proteger a inscrição pública com validação no servidor.

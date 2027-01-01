@@ -31,4 +31,6 @@ use the editor.
 
 - Landing page styles live in `src/landing.css` (linked via `?url` in the index route head), never in an inline `<style>{`...`}` template in `src/routes/index.tsx` — the inline template repeatedly broke the build when its closing was lost; keep braces balanced since the build rejects unclosed blocks.
 
-- Keep the More Chances public presentation in SchoolLanding with styles in landing.css, separate from school.css; reuse the existing demo enrollment form to preserve validation and steps.
+- Keep the More Chances public presentation in SchoolLanding with styles in landing.css, separate from school.css; reuse the existing enrollment form to preserve validation and steps.
+
+- School business data is accessed through `src/lib/school-repository.ts`; UI code must not read or write business localStorage directly, so a future Cloud repository can replace the local adapter without rewriting the screens.

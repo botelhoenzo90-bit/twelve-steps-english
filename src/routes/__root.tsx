@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "More Chances English School" },
-      { name: "description", content: "Conheça o curso presencial de inglês da More Chances e explore a inscrição demonstrativa." },
+      { name: "description", content: "Conheça o curso presencial de inglês da More Chances e preencha a ficha de inscrição." },
       { name: "author", content: "More Chances English School" },
       { property: "og:title", content: "More Chances English School" },
       { property: "og:description", content: "Sua chance de falar inglês chegou. Conheça a escola, o curso e a metodologia." },

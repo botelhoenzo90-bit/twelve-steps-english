@@ -1,8 +1,21 @@
-# More Chances — página de apresentação
+# Gestão escolar — etapas de entrega
 
-- [x] Ler o portfólio e separar conteúdo real de condições antigas de 2026/2.
-- [x] Criar apresentação, metodologia, níveis, fotos reais e depoimentos do portfólio.
-- [x] Colocar ficha demonstrativa na primeira página e preservar o fluxo de matrícula existente.
-- [x] Adicionar acessos de aluno e professor no topo, identificando o painel do professor como demonstração compartilhada.
-- [x] Conferir a página no computador e no celular, o formulário e os sete testes.
-- [x] Manter inscrições demonstrativas conforme a decisão do usuário; não receber dados pessoais no protótipo.
+## Etapa 1 — frontend/local
+
+- [x] Preservar a apresentação pública SchoolLanding e a separação entre `landing.css` e `school.css`.
+- [x] Reduzir os menus administrativos e do aluno ao essencial.
+- [x] Remover simuladores, integrações fictícias, comunicados, aulas separadas e histórico amplo.
+- [x] Isolar os dados locais em um repositório substituível.
+- [x] Implementar cadastro, busca, filtros, paginação, financeiro manual e links Classroom/Meet.
+- [x] Implementar backup JSON, CSVs, restauração validada e data do último backup.
+- [x] Remover identidade fictícia, CPF bloqueado e avisos de demonstração do fluxo visível.
+- [x] Concluir verificação de build, testes e navegação desktop/mobile.
+
+## Etapa 2 — backend real (pendente)
+
+- [ ] Ativar Lovable Cloud no editor com aprovação do usuário.
+- [ ] Criar autenticação real por e-mail/senha e provisionamento de perfis.
+- [ ] Criar tabelas, migrations versionadas e RLS para admin, professor e aluno.
+- [ ] Substituir o repositório local por Postgres, sem expor dados pessoais na inscrição pública.
+- [ ] Implementar envio seguro da inscrição e testes de autorização.
+- [ ] Fazer backup/restauração transacional no servidor, se necessário.
