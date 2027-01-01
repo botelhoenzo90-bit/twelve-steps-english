@@ -450,3 +450,79 @@
 .mc-local-note b{color:#17365f}
 .mc-local-note p{color:#53647c}
 @media(max-width:700px){.mc-enrollment-copy h2{font-size:clamp(39px,10vw,46px);line-height:1.08}.mc-enrollment-copy>p{font-size:14px}}
+
+
+/* Wider, more polished enrollment form */
+.mc-enrollment{
+  grid-template-columns:minmax(280px,.78fr) minmax(0,1.42fr)!important;
+  gap:clamp(42px,5vw,76px)!important;
+  align-items:start!important;
+}
+.mc-form-card{
+  width:100%;
+  max-width:none;
+  padding:clamp(30px,3.2vw,46px)!important;
+  border:1px solid #dce5f0!important;
+  border-radius:22px!important;
+  background:linear-gradient(145deg,#fff 0%,#f9fbfe 100%)!important;
+  box-shadow:0 24px 70px rgba(16,43,82,.13),0 3px 10px rgba(16,43,82,.04)!important;
+}
+.mc-form-heading{
+  padding-bottom:25px!important;
+  margin-bottom:24px!important;
+}
+.mc-form-heading h3{font-size:clamp(23px,2.2vw,28px)!important;color:#102b52!important}
+.mc-form-heading>span{display:block;margin-top:8px;color:#687991!important;font-size:12px!important}
+.mc-form-card .sf-form-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px!important;
+  margin-top:22px!important;
+}
+.mc-form-card .sf-field{font-size:12px!important;font-weight:700;color:#233b5d;gap:8px!important}
+.mc-form-card .sf-field input,
+.mc-form-card .sf-field select,
+.mc-form-card .sf-field textarea{
+  min-height:54px!important;
+  padding:14px 15px!important;
+  border:1px solid #d8e1ed!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  color:#142744!important;
+  font-size:13px!important;
+  box-shadow:0 2px 5px rgba(16,43,82,.025);
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.mc-form-card .sf-field input:focus,
+.mc-form-card .sf-field select:focus,
+.mc-form-card .sf-field textarea:focus{
+  outline:none;
+  border-color:#315d96!important;
+  box-shadow:0 0 0 4px rgba(49,93,150,.11)!important;
+}
+.mc-form-card .sf-field textarea{min-height:112px!important;resize:vertical}
+.mc-form-card .sf-enroll-local-note{
+  border:1px solid #e1e8f1!important;
+  border-radius:10px!important;
+  padding:14px 16px!important;
+  line-height:1.6;
+}
+.mc-form-card .sf-consent{font-size:11px!important;line-height:1.65;color:#5b6b82!important}
+.mc-form-card .sf-btn{
+  min-height:56px!important;
+  border-radius:11px!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  letter-spacing:.1px;
+  box-shadow:0 12px 25px rgba(197,45,69,.2);
+  transition:transform .2s,box-shadow .2s;
+}
+.mc-form-card .sf-btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(197,45,69,.27)}
+@media(max-width:900px){
+  .mc-enrollment{grid-template-columns:1fr minmax(0,1.35fr)!important;gap:32px!important}
+}
+@media(max-width:700px){
+  .mc-enrollment{grid-template-columns:1fr!important;gap:28px!important}
+  .mc-form-card{padding:25px 19px!important;border-radius:17px!important}
+  .mc-form-card .sf-form-grid{grid-template-columns:1fr!important;gap:14px!important}
+  .mc-form-card .sf-field input,.mc-form-card .sf-field select,.mc-form-card .sf-field textarea{min-height:51px!important}
+}
