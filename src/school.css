@@ -69,3 +69,14 @@
 .sf-detail-grid b{font-size:13px}
 @media(max-width:1150px){.sf-sidebar{width:232px}.sf-main{margin-left:232px;width:calc(100% - 232px)}.sf-content{padding:25px 22px}}
 @media(max-width:760px){.sf-sidebar{width:275px}.sf-main{margin-left:0;width:100%}.sf-topbar{padding:0 14px}.sf-content{padding:19px 13px 25px}.sf-welcome h2{font-size:22px}.sf-metric{padding:13px}.sf-metric>strong{font-size:20px}.sf-panel{padding:16px}.sf-gateway-content{margin:35px auto}.sf-gateway h1{font-size:37px;letter-spacing:-1.8px}.sf-access-cards{grid-template-columns:1fr;gap:12px;margin:24px 0}.sf-access-cards>button{min-height:0;padding:20px}.sf-access-icon{margin-bottom:12px}}
+
+.sf-gateway-login-links{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap;margin:17px auto 0;color:#8894a4;font-size:11px}
+.sf-gateway-login-links button{border:0;background:transparent;color:var(--navy2);font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.sf-login-backdrop{position:fixed;inset:0;z-index:100;background:#0d1b30a8;display:grid;place-items:center;padding:18px}
+.sf-login-modal{position:relative;width:min(430px,100%);background:#fff;border-radius:16px;padding:30px;box-shadow:0 25px 80px #06162d45;display:flex;flex-direction:column;gap:14px}
+.sf-login-modal h2{font:800 24px Manrope;color:#1b2d49;margin:0}
+.sf-login-modal>p{font-size:11px;color:#7b8798;line-height:1.6;margin:0 0 5px}
+.sf-login-modal .sf-field input{min-height:44px;font-size:14px}
+.sf-login-modal .sf-btn{width:100%;margin-top:5px;min-height:44px}
+.sf-login-modal>small{font-size:10px;color:#8995a5;text-align:center}
+@media(max-width:600px){.sf-login-modal{padding:25px 18px}.sf-gateway-login-links{gap:8px}.sf-gateway-login-links span{flex-basis:100%}}
