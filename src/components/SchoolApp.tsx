@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, ChevronDown, CircleDollarSign, ClipboardList, Download, FileText, GraduationCap, LayoutDashboard, LogOut, Menu, MessageCircle, Plus, RefreshCw, Search, Settings, ShieldCheck, Users, Wallet, X, Bell, ExternalLink, Pencil, School, CreditCard, FileCheck2, Link2, Activity } from 'lucide-react';
 import { jsPDF } from 'jspdf';
-import { contractText, loadSchoolData, makeId, resetSchoolData, saveSchoolData, type SchoolData, type Student } from '@/lib/school-demo';
+import { contractText, initialSchoolData, loadSchoolData, makeId, resetSchoolData, saveSchoolData, type SchoolData, type Student } from '@/lib/school-demo';
 import './school.css';
 
 const adminNav=[['Visão geral','dashboard'],['Alunos','students'],['Matrículas','enrollments'],['Contratos','contracts'],['Financeiro','finance'],['Cursos e planos','plans'],['Turmas','classes'],['Professores','teachers'],['Aulas ao vivo','lessons'],['Comunicados','notices'],['Histórico de atividades','activity'],['Integrações','integrations'],['Configurações','settings']] as const;
