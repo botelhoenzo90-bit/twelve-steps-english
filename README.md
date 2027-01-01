@@ -10,7 +10,7 @@ Protótipo navegável de um sistema de matrículas e gestão para uma escola de 
 - Área do aluno com matrícula, contrato, mensalidades, turma, aulas e suporte.
 - Geração de contrato demonstrativo em PDF no navegador.
 - Simulador de eventos Kiwify e liberação manual simulada do convite ao Classroom.
-- Exportação CSV e persistência local para testes.
+- Exportação CSV, filtros de alunos, matrículas e financeiro, e persistência local para testes.
 - Opção para restaurar os dados fictícios originais.
 
 ## Segurança e limites
