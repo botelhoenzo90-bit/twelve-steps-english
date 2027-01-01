@@ -21,7 +21,9 @@ describe("school enrollment flow", () => {
     fireEvent.change(email, { target: { value: "alex.demo@exemplo.demo" } });
     fireEvent.change(googleEmail, { target: { value: "alex.classroom@exemplo.demo" } });
     fireEvent.change(phone, { target: { value: "(41) 90000-1234" } });
-    fireEvent.click(screen.getByLabelText(/Li e aceito as condições demonstrativas/i));
+    const consent = screen.getByRole("checkbox");
+    fireEvent.click(consent);
+    expect(consent).toBeChecked();
     fireEvent.click(screen.getByRole("button", { name: /Continuar/i }));
 
     expect(await screen.findByText("Escolha seu plano")).toBeInTheDocument();
