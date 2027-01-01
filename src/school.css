@@ -80,3 +80,7 @@
 .sf-login-modal .sf-btn{width:100%;margin-top:5px;min-height:44px}
 .sf-login-modal>small{font-size:10px;color:#8995a5;text-align:center}
 @media(max-width:600px){.sf-login-modal{padding:25px 18px}.sf-gateway-login-links{gap:8px}.sf-gateway-login-links span{flex-basis:100%}}
+
+.sf-logo img{width:38px;height:38px;object-fit:contain;border-radius:8px;background:#fff}
+.sf-logo-mark img{width:100%;height:100%;object-fit:contain;border-radius:9px;background:#fff}
+.sf-settings-panel .sf-form-grid input[type="color"]{height:43px;padding:4px;cursor:pointer}
