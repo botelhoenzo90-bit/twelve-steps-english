@@ -576,9 +576,43 @@ export function SchoolApp() {
     const submitStudentLogin = (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
       const email = loginEmail.trim().toLowerCase();
-      const found = data.students.find((student) =>
+      let found = data.students.find((student) =>
         student.email.trim().toLowerCase() === email || student.googleEmail.trim().toLowerCase() === email
       );
+
+      // Acesso temporário de demonstração solicitado pela escola.
+      if (!found && email === 'teste@gmail.com') {
+        found = {
+          id: 'ALU-TESTE',
+          name: 'Aluno de Teste',
+          email: 'teste@gmail.com',
+          googleEmail: 'teste@gmail.com',
+          phone: '',
+          city: '',
+          state: '',
+          address: '',
+          guardian: '',
+          birthDate: '',
+          course: data.courses[0]?.name || 'Curso de Inglês',
+          plan: '',
+          classId: '',
+          level: 'Iniciante',
+          status: 'Ativa',
+          payment: 'Pago',
+          contract: 'Aprovado',
+          access: 'Acesso confirmado',
+          joined: today(),
+          cpf: '',
+          notes: 'Conta temporária de demonstração.',
+        };
+        setData((current) => ({
+          ...current,
+          students: current.students.some((student) => student.id === 'ALU-TESTE')
+            ? current.students
+            : [found!, ...current.students],
+        }));
+      }
+
       if (!found) {
         notify('Este e-mail ainda não aparece nas matrículas salvas da escola. Confira o e-mail usado na compra ou peça à escola para cadastrar sua matrícula.', 'error');
         return;
