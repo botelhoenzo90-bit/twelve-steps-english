@@ -92,7 +92,7 @@ const contractStatuses = ['Pendente', 'Enviado', 'Assinado recebido', 'Aguardand
 const accessStatuses = ['Aguardando aprovação', 'Apto para receber convite', 'Convite enviado', 'Acesso confirmado', 'Acesso suspenso'];
 const pageSize = 8;
 
-type Role = 'admin' | 'student' | 'enroll' | null;
+type Role = 'admin' | 'student' | 'enroll' | 'login' | null;
 type CollectionKey = 'students' | 'courses' | 'plans' | 'classes' | 'teachers' | 'payments';
 type EditorState = { key: CollectionKey; record: Record<string, unknown>; fields: string[]; edit: boolean };
 type Notice = { text: string; tone: 'success' | 'error' };
@@ -148,6 +148,8 @@ export function SchoolApp() {
   const [role, setRole] = useState<Role>(null);
   const [page, setPage] = useState('dashboard');
   const [studentId, setStudentId] = useState('');
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginCpf, setLoginCpf] = useState('');
   const [mobile, setMobile] = useState(false);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('Todos');
@@ -562,20 +564,49 @@ export function SchoolApp() {
     <SchoolLanding
       form={enrollmentForm}
       onStudent={() => {
-        const first = data.students[0];
-        if (!first) {
-          notify('Nenhum aluno cadastrado neste navegador. Faça uma inscrição ou restaure um backup.', 'error');
-          return;
-        }
-        setStudentId(first.id);
-        setRole('student');
-        setPage('home');
+        setLoginEmail('');
+        setLoginCpf('');
+        setRole('login');
       }}
       onTeacher={(target) => { setRole('admin'); setPage(target); }}
       onAdmin={() => { setRole('admin'); setPage('dashboard'); }}
     />
     {notice && <div className={`sf-toast ${notice.tone}`}>{notice.tone === 'error' ? <AlertCircle size={17} /> : <Check size={17} />}{notice.text}</div>}
   </>;
+
+  if (role === 'login') {
+    const submitStudentLogin = (event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      const email = loginEmail.trim().toLowerCase();
+      const cpf = onlyDigits(loginCpf);
+      const found = data.students.find((student) =>
+        student.email.trim().toLowerCase() === email && onlyDigits(student.cpf) === cpf
+      );
+      if (!found) {
+        notify('Não encontramos uma inscrição local com esses dados. Confira o e-mail e o CPF ou faça sua inscrição.', 'error');
+        return;
+      }
+      setStudentId(found.id);
+      setPage('home');
+      setRole('student');
+    };
+    return <div className="sf-login-shell" style={{ '--navy': data.school.primary, '--navy2': data.school.primary, '--gold': data.school.gold } as CSSProperties}>
+      <button type="button" className="sf-login-back" onClick={() => setRole(null)}><ArrowLeft size={17}/> Voltar ao site</button>
+      <main className="sf-login-card">
+        <div className="sf-login-mark"><School size={27}/></div>
+        <span className="sf-kicker">PORTAL DO ALUNO</span>
+        <h1>Que bom ter você <em>de volta.</em></h1>
+        <p>Acesse sua área para acompanhar matrícula, contrato, mensalidades e informações da turma.</p>
+        <form onSubmit={submitStudentLogin}>
+          <label>E-mail cadastrado<input type="email" autoComplete="email" required value={loginEmail} onChange={event => setLoginEmail(event.target.value)} placeholder="seuemail@exemplo.com"/></label>
+          <label>CPF cadastrado<input inputMode="numeric" autoComplete="off" required value={loginCpf} onChange={event => setLoginCpf(event.target.value)} placeholder="000.000.000-00"/></label>
+          <button type="submit" className="sf-login-submit">Acessar minha área <ArrowRight size={18}/></button>
+        </form>
+        <div className="sf-login-note"><ShieldCheck size={17}/><span>Este acesso consulta apenas os dados salvos neste navegador. A autenticação segura e o acesso individual pela internet serão habilitados quando o backend for conectado.</span></div>
+        <button type="button" className="sf-login-enroll" onClick={() => startEnrollment('public')}>Ainda não fez sua inscrição? <b>Comece por aqui.</b></button>
+      </main>
+    </div>;
+  }
 
   if (role === 'enroll') {
     const selectedPlan = data.plans.find((item) => item.name === draft.plan);
