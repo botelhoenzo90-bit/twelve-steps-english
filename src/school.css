@@ -118,3 +118,25 @@
 .sf-file-picker input{display:none}
 .sf-inline-error{display:flex;align-items:flex-start;gap:8px;color:#a94442;background:#fff1ef;border:1px solid #f0d4cf;border-radius:7px;padding:10px;margin-top:12px;font-size:11px;line-height:1.5}
 @media(max-width:760px){.sf-local-label{display:none}.sf-backup-card{align-items:flex-start;flex-direction:column}.sf-backup-card .sf-btn{width:100%}.sf-backup-csv-grid{grid-template-columns:1fr}.sf-pagination{align-items:flex-start;flex-direction:column}.sf-pagination>div{width:100%}.sf-pagination button{flex:1;justify-content:center}.sf-empty-state{padding:23px 16px}}
+
+
+/* Student portal entry */
+.sf-login-shell{min-height:100vh;background:radial-gradient(circle at 12% 8%,rgba(201,164,92,.16),transparent 28%),#f4f6fa;display:grid;place-items:center;padding:76px 22px 32px;position:relative;color:#17243b}
+.sf-login-back{position:absolute;top:26px;left:clamp(20px,5vw,72px);display:inline-flex;align-items:center;gap:9px;border:0;background:transparent;color:#233a5e;font-weight:700;cursor:pointer}
+.sf-login-card{width:min(100%,480px);background:#fff;border:1px solid #e4e9f1;border-radius:24px;padding:clamp(28px,5vw,46px);box-shadow:0 22px 70px rgba(20,39,70,.11)}
+.sf-login-mark{width:58px;height:58px;border-radius:18px;background:var(--navy);color:#fff;display:grid;place-items:center;margin-bottom:25px}
+.sf-login-card .sf-kicker{color:#9b7738;font-size:11px;font-weight:800;letter-spacing:.16em}
+.sf-login-card h1{font-size:clamp(30px,5vw,40px);line-height:1.12;letter-spacing:-.04em;margin:13px 0 12px;color:#182943}
+.sf-login-card h1 em{font-style:normal;color:#a47b38}
+.sf-login-card>p{color:#65738a;line-height:1.65;margin:0 0 27px}
+.sf-login-card form{display:grid;gap:17px}
+.sf-login-card form label{display:grid;gap:8px;font-size:13px;font-weight:750;color:#273a56}
+.sf-login-card form input{width:100%;height:51px;border:1px solid #d9e0e9;border-radius:11px;padding:0 14px;font:inherit;font-size:15px;color:#17243b;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.sf-login-card form input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(24,55,101,.1)}
+.sf-login-submit{height:54px;border:0;border-radius:12px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:11px;font-size:15px;font-weight:800;cursor:pointer;margin-top:5px;transition:transform .2s,filter .2s}
+.sf-login-submit:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.sf-login-note{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding:14px;border-radius:12px;background:#f3f6fa;color:#65738a;font-size:11px;line-height:1.55}
+.sf-login-note svg{flex:0 0 auto;color:#8b6c35}
+.sf-login-enroll{display:block;width:100%;border:0;background:transparent;color:#66748a;font-size:12px;margin-top:22px;cursor:pointer}
+.sf-login-enroll b{color:var(--navy)}
+@media(max-width:520px){.sf-login-shell{padding:76px 14px 22px}.sf-login-card{border-radius:19px;padding:27px 22px}.sf-login-back{top:22px;left:18px}}
