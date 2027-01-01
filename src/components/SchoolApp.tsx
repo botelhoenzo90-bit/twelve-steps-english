@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties, type FormEvent } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -575,7 +575,7 @@ export function SchoolApp() {
   </>;
 
   if (role === 'login') {
-    const submitStudentLogin = (event: React.FormEvent<HTMLFormElement>) => {
+    const submitStudentLogin = (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
       const email = loginEmail.trim().toLowerCase();
       const cpf = onlyDigits(loginCpf);
