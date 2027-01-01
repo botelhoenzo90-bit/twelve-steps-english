@@ -149,8 +149,6 @@ export function SchoolApp() {
   const [page, setPage] = useState('dashboard');
   const [studentId, setStudentId] = useState('');
   const [loginEmail, setLoginEmail] = useState('');
-  const [loginCpf, setLoginCpf] = useState('');
-  const [loginPassword, setLoginPassword] = useState('');
   const [mobile, setMobile] = useState(false);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('Todos');
@@ -566,8 +564,6 @@ export function SchoolApp() {
       form={enrollmentForm}
       onStudent={() => {
         setLoginEmail('');
-        setLoginCpf('');
-        setLoginPassword('');
         setRole('login');
       }}
       onTeacher={(target) => { setRole('admin'); setPage(target); }}
@@ -580,12 +576,11 @@ export function SchoolApp() {
     const submitStudentLogin = (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
       const email = loginEmail.trim().toLowerCase();
-      const cpf = onlyDigits(loginCpf);
       const found = data.students.find((student) =>
-        student.email.trim().toLowerCase() === email && onlyDigits(student.cpf) === cpf
+        student.email.trim().toLowerCase() === email || student.googleEmail.trim().toLowerCase() === email
       );
       if (!found) {
-        notify('Não encontramos uma inscrição local com esses dados. Confira o e-mail e o CPF ou faça sua inscrição.', 'error');
+        notify('Este e-mail ainda não aparece nas matrículas salvas da escola. Confira o e-mail usado na compra ou peça à escola para cadastrar sua matrícula.', 'error');
         return;
       }
       setStudentId(found.id);
@@ -598,14 +593,12 @@ export function SchoolApp() {
         <div className="sf-login-mark"><School size={27}/></div>
         <span className="sf-kicker">PORTAL DO ALUNO</span>
         <h1>Que bom ter você <em>de volta.</em></h1>
-        <p>Acesse sua área para acompanhar matrícula, contrato, mensalidades e informações da turma.</p>
+        <p>Informe o mesmo e-mail utilizado na compra para acessar sua área de aluno. Não precisa de senha.</p>
         <form onSubmit={submitStudentLogin}>
           <label>E-mail cadastrado<input type="email" autoComplete="email" required value={loginEmail} onChange={event => setLoginEmail(event.target.value)} placeholder="seuemail@exemplo.com"/></label>
-          <label>CPF cadastrado<input inputMode="numeric" autoComplete="off" required value={loginCpf} onChange={event => setLoginCpf(event.target.value)} placeholder="000.000.000-00"/></label>
-          <label>Senha<input type="password" autoComplete="current-password" required value={loginPassword} onChange={event => setLoginPassword(event.target.value)} placeholder="Digite qualquer senha"/></label>
           <button type="submit" className="sf-login-submit">Acessar minha área <ArrowRight size={18}/></button>
         </form>
-        <div className="sf-login-note"><ShieldCheck size={17}/><span>Este acesso consulta apenas os dados salvos neste navegador. A autenticação segura e o acesso individual pela internet serão habilitados quando o backend for conectado.</span></div>
+        <div className="sf-login-note"><ShieldCheck size={17}/><span>A entrada é feita somente pelo e-mail da compra. O e-mail precisa estar cadastrado nos dados locais da escola neste navegador.</span></div>
         <button type="button" className="sf-login-enroll" onClick={() => startEnrollment('public')}>Ainda não fez sua inscrição? <b>Comece por aqui.</b></button>
       </main>
     </div>;
