@@ -6,10 +6,8 @@ import { isValidEmail, isValidHttpUrl } from '@/lib/school-validation';
 import type { SchoolData, SchoolSettings } from '@/lib/school-repository';
 
 const tabs = [
-  ['school', 'Identidade da escola'],
-  ['education', 'Educacional'],
+  ['school', 'Dados e acessos'],
   ['contract', 'Contrato'],
-  ['commercial', 'Comercial'],
   ['backup', 'Backup'],
 ] as const;
 
@@ -109,30 +107,20 @@ export function SchoolSettingsPage({ data, lastBackupAt, onSave, onBackup, onExp
             ['email', 'E-mail'],
             ['phone', 'WhatsApp'],
             ['address', 'Endereço'],
-            ['primary', 'Cor principal'],
-            ['gold', 'Cor de destaque'],
             ['logo', 'URL da logomarca'],
+            ['classroomUrl', 'Link do Google Classroom'],
+            ['meetUrl', 'Link do Google Meet'],
+            ['govUrl', 'Portal Gov.br para assinatura'],
+            ['whatsappMessage', 'Mensagem padrão do WhatsApp'],
           ] as [keyof SchoolSettings, string][]).map(([field, label]) => <Field key={field} label={label}>
             <input type={field === 'primary' || field === 'gold' ? 'color' : field === 'email' ? 'email' : 'text'} value={school[field]} onChange={(event) => updateSchool(field, event.target.value)} />
           </Field>)}
         </div>
       </>}
-      {tab === 'education' && <>
-        <h3>Configurações educacionais</h3>
-        <p className="sf-muted">As aulas e atividades permanecem no Classroom e no Meet; aqui ficam apenas os links.</p>
-        {(['classroomUrl', 'meetUrl'] as const).map((field) => <Field key={field} label={field === 'classroomUrl' ? 'Google Classroom' : 'Google Meet'}>
-          <input type="url" value={school[field]} onChange={(event) => updateSchool(field, event.target.value)} />
-        </Field>)}
-      </>}
       {tab === 'contract' && <>
         <h3>Modelo padrão de contrato</h3>
         <p className="sf-muted">Revise juridicamente o modelo antes de utilizar. Campos disponíveis: {'{{nome_aluno}}'}, {'{{cpf}}'}, {'{{email}}'}, {'{{telefone}}'}, {'{{nome_responsavel}}'}, {'{{endereco}}'}, {'{{curso}}'}, {'{{turma}}'}, {'{{valor_mensalidade}}'}, {'{{data_matricula}}'}, {'{{nome_escola}}'} e {'{{cnpj_escola}}'}.</p>
         <textarea className="sf-contract-editor" value={template} onChange={(event) => setTemplate(event.target.value)} />
-      </>}
-      {tab === 'commercial' && <>
-        <h3>Mensagens e assinatura</h3>
-        <Field label="Portal Gov.br"><input type="url" value={school.govUrl} onChange={(event) => updateSchool('govUrl', event.target.value)} /></Field>
-        <Field label="Mensagem padrão do WhatsApp"><textarea value={school.whatsappMessage} onChange={(event) => updateSchool('whatsappMessage', event.target.value)} /></Field>
       </>}
       {tab === 'backup' && <>
         <div className="sf-backup-heading"><div><h3>Backup e exportação</h3><p className="sf-muted">Arquivos gerados no navegador. Guarde uma cópia em local seguro.</p></div><Database size={28} /></div>
