@@ -197,3 +197,19 @@ body {
 }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* More Chances presentation tokens, isolated from the management demo. */
+:root,.dark {
+ --mc-paper:oklch(.987 .003 85);
+ --mc-white:oklch(1 0 0);
+ --mc-ink:oklch(.24 .06 265);
+ --mc-navy:oklch(.25 .08 265);
+ --mc-blue:oklch(.48 .18 267);
+ --mc-red:oklch(.55 .20 25);
+ --mc-yellow:oklch(.92 .13 91);
+ --mc-muted:oklch(.48 .024 265);
+ --mc-wash:oklch(.954 .012 267);
+ --mc-line:oklch(.88 .017 267);
+ --mc-light-blue:oklch(.80 .095 262);
+ --mc-soft-white:oklch(.82 .02 265);
+}

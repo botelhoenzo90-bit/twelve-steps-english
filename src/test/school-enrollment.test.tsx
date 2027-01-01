@@ -10,7 +10,7 @@ describe("school enrollment flow", () => {
   it("accepts typed details, advances, selects a plan and records a simulated payment", async () => {
     render(<SchoolApp />);
 
-    fireEvent.click(await screen.findByRole("button", { name: /Quero realizar uma nova matrícula/i }));
+    fireEvent.click(await screen.findByRole("link", { name: /Quero realizar uma nova matrícula/i }));
 
     const name = screen.getByLabelText("Nome completo");
     const email = screen.getByLabelText("E-mail");
